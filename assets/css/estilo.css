@@ -10,11 +10,28 @@
   font-style: normal;
   font-display: swap;
 }
+/* Itálico em arquivos estáticos (300 e 400): o itálico variável atual do Google Fonts
+   posiciona o circunflexo alto e solto ("Ciência", "você"). Mesmo desenho e mesmas larguras. */
 @font-face {
   font-family: "Cormorant Garamond";
-  src: url("../fonts/cormorant-garamond-italic-var.woff2") format("woff2");
-  font-weight: 300 700;
+  src: url("../fonts/cormorant-garamond-italic-300.woff2") format("woff2");
+  font-weight: 300;
   font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+/* Assinatura de marca: Bodoni Moda, instância estática (corte óptico 11, peso 400) */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-11-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
@@ -44,6 +61,7 @@
 
   /* tipografia */
   --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --marca: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fs-1: clamp(2.65rem, 1.9rem + 3vw, 4.1rem);
   --fs-2: clamp(2rem, 1.55rem + 1.8vw, 3rem);
@@ -267,26 +285,43 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   min-height: var(--topo-altura);
   margin-inline: auto;
 }
+/* Assinatura de marca (provisória, tipográfica): nome em Bodoni Moda,
+   área em versal espaçada. Preparada para receber o monograma oficial:
+   ver .assinatura--monograma. */
 .assinatura {
   display: grid;
-  gap: .15rem;
+  justify-items: start;
+  row-gap: .4rem;
   text-decoration: none;
   color: var(--marrom);
-  padding-block: .35rem;
+  padding-block: .4rem;
 }
 .assinatura__nome {
-  font-family: var(--serif);
+  font-family: var(--marca);
   font-weight: var(--peso-regular);
-  font-size: 1.5rem;
-  line-height: 1.1;
-  letter-spacing: .012em;
+  font-size: 1.625rem;
+  line-height: 1;
+  letter-spacing: .004em;
+  color: var(--marrom);
 }
 .assinatura__area {
   font-size: .75rem;
-  letter-spacing: .06em;
+  font-weight: var(--peso-regular);
+  text-transform: uppercase;
+  letter-spacing: .13em;
   color: var(--texto-suave);
-  line-height: 1.2;
+  line-height: 1;
+  white-space: nowrap;
 }
+a.assinatura:hover .assinatura__nome { color: var(--vinho); }
+.assinatura__nome { transition: color var(--dur-curta) var(--curva); }
+/* Quando o monograma oficial for fornecido:
+   <a class="assinatura assinatura--monograma" …>
+     <img class="assinatura__monograma" src="assets/img/monograma.svg" alt="" width="44" height="44">
+     <span class="assinatura__nome">…</span><span class="assinatura__area">…</span>
+   </a> */
+.assinatura--monograma { grid-template-columns: auto auto; column-gap: .85rem; align-items: center; }
+.assinatura--monograma .assinatura__monograma { grid-row: 1 / span 2; width: 2.75rem; height: auto; }
 
 .nav { display: flex; align-items: center; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
 .nav__lista { display: flex; gap: clamp(1rem, 2vw, 1.85rem); }
@@ -501,7 +536,7 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
 .hero__arte { justify-self: end; width: 100%; max-width: 470px; margin-right: clamp(-1rem, -1vw, 0rem); }
 
 /* ---------- 03 · Acolhimento ---------- */
-.acolhimento { padding-block: calc(var(--secao) * .55) calc(var(--secao) * .9); overflow-x: clip; }
+.acolhimento { padding-block: calc(var(--secao) * .55) calc(var(--secao) * .75); overflow-x: clip; }
 .acolhimento__grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -579,6 +614,11 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   top: calc(var(--topo-altura) + 2rem);
   max-width: 400px;
 }
+/* Retrato profissional (quando houver foto autorizada): mesmo arco e proporção
+   da ilustração (360 × 460), com fio dourado interno. Não usado nesta prévia. */
+.historia__retrato { position: relative; margin: 0; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--marfim); }
+.historia__retrato img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 460; object-fit: cover; object-position: 50% 30%; }
+.historia__retrato::after { content: ""; position: absolute; inset: .75rem .75rem 0; border: 1px solid rgba(180, 154, 106, .7); border-bottom: 0; border-radius: inherit; pointer-events: none; }
 .historia__texto .titulo-secao { max-width: 15ch; margin-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); }
 .historia__texto .lead-serif { margin-bottom: 1.5rem; }
 .historia__texto p { max-width: 58ch; }
@@ -652,7 +692,9 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
 /* ---------- 07 · Palestras ---------- */
 .palestras {
   padding-block: var(--secao);
-  background: var(--papel) repeat, var(--rosa-papel);
+  --fundo-palestras: var(--rosa-papel);
+  --fundo-palestras: color-mix(in srgb, var(--rosa-papel) 62%, var(--rosa-lavado));
+  background: var(--papel) repeat, var(--fundo-palestras);
   background-size: 256px 256px, auto;
 }
 .palestras__grid {
@@ -930,7 +972,7 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
 .endereco__local { font-style: italic; color: var(--vinho); }
 .consultorio .acoes { gap: 1rem 1.75rem; }
 .consultorio__arte { max-width: 360px; justify-self: center; }
-.consultorio__arte figcaption { margin-top: .75rem; text-align: center; font-size: .75rem; letter-spacing: .04em; color: var(--texto-suave); }
+.consultorio__arte figcaption { margin-top: .75rem; text-align: center; font-size: .8125rem; letter-spacing: .04em; color: var(--texto-suave); }
 .janelas rect { stroke-width: 1; opacity: .8; }
 .janelas path { opacity: .35; stroke-width: 1; }
 .janela-acesa { fill: var(--rosa); stroke: var(--vinho); stroke-width: 1.2; }
@@ -1079,6 +1121,7 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   .area--fert .area__texto { padding-left: 0; }
 
   .historia__arco { position: static; max-width: 300px; }
+  .historia__arco.historia__retrato { position: relative; top: auto; }
 
   .valores__titulo { text-align: left; margin-inline: 0; }
   .valores__centro { position: static; transform: none; width: 200px; margin: 0 0 2.5rem; }
@@ -1103,7 +1146,9 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   .rodape__grid { grid-template-columns: 1fr; gap: 1.75rem; }
   .hero .acoes .botao { flex: 1 1 100%; }
   .comunidade .acoes .botao { flex: 1 1 100%; }
-  .assinatura__nome { font-size: 1.35rem; }
+  .assinatura { row-gap: .35rem; }
+  .assinatura__nome { font-size: 1.4375rem; }
+  .assinatura__area { letter-spacing: .085em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

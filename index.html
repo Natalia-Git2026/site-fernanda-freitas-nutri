@@ -31,7 +31,8 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/cormorant-garamond-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant-garamond-italic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-italic-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bodoni-moda-11-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/estilo.css">
   <script src="assets/js/site.js" defer></script>
@@ -302,7 +303,13 @@
     <!-- ===== 05 · A HISTÓRIA POR TRÁS DO CUIDADO ===== -->
     <section class="historia" id="sobre" aria-labelledby="historia-titulo">
       <div class="historia__grid container">
-        <!-- Área preparada para receber uma fotografia profissional autorizada (substituir o SVG por <img> no mesmo arco). -->
+        <!-- Área preparada para a fotografia profissional autorizada. Quando houver o arquivo,
+             trocar este <figure> inteiro por:
+             <figure class="historia__arco historia__retrato">
+               <img src="assets/img/fernanda-freitas.webp" width="720" height="920" loading="lazy" decoding="async"
+                    alt="Retrato da nutricionista Fernanda Freitas">
+             </figure>
+             A ilustração permanece até que a foto original e autorizada seja enviada. -->
         <figure class="historia__arco">
           <svg class="ill desenhar" viewBox="0 0 360 460" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="ill-hist-desc">
             <title id="ill-hist-desc">Ilustração em arco: raízes sob a terra, uma pilha de livros e um ramo crescendo a partir deles — raízes, conhecimento e crescimento.</title>
