@@ -1,4 +1,4 @@
 {
-  // Used when the fernanda-freitas-nutri/ folder itself is opened in VS Code.
-  "liveServer.settings.root": "/site"
+  // Used when the project itself is opened in VS Code.
+  "liveServer.settings.root": "/"
 }
