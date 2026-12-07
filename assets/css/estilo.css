@@ -3,54 +3,29 @@
    Prévia comercial. Fontes locais (SIL OFL 1.1) — ver assets/fonts/OFL-*.txt
    ========================================================================== */
 
-/* Tipografia (rodada Italiana · Bodoni Moda · Jost, 07/12/2026). Todas SIL OFL 1.1, hospedadas localmente. */
-/* Títulos e citações: Bodoni Moda variável (corte óptico automático 6–96, pesos 400–600) */
+/* Tipografia (rodada de legibilidade, 07/12/2026): Newsreader + Source Sans 3.
+   Escolhidas pela diferenciação clara entre "e", "c" e "o" (ver docs-internos/11).
+   Ambas SIL OFL 1.1, hospedadas localmente, subconjunto latino. */
+/* Nome, títulos, frases de destaque: Newsreader variável (corte óptico 6–72, pesos 400–500) */
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/bodoni-moda-var.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-var.woff2") format("woff2");
+  font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/bodoni-moda-italic-var.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-italic-var.woff2") format("woff2");
+  font-weight: 400 500;
   font-style: italic;
   font-display: swap;
 }
-/* Na Bodoni Moda o hífen e os travessões são fios horizontais finíssimos que somem
-   na tela ("8º andar — Sala 809"). Só esses caracteres vêm da Jost (declarada depois,
-   tem prioridade para o unicode-range). */
+/* Texto corrido, menus, botões, legendas, contato e rodapé: Source Sans 3 variável (400–600) */
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/jost-var.woff2") format("woff2");
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-var.woff2") format("woff2");
   font-weight: 400 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+002D, U+2010-2015;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/jost-var.woff2") format("woff2");
-  font-weight: 400 600;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+002D, U+2010-2015;
-}
-/* Assinatura de marca (nome): Italiana */
-@font-face {
-  font-family: "Italiana";
-  src: url("../fonts/italiana-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-/* Texto corrido, menus, botões e rótulos: Jost variável (300–600) */
-@font-face {
-  font-family: "Jost";
-  src: url("../fonts/jost-var.woff2") format("woff2");
-  font-weight: 300 600;
   font-style: normal;
   font-display: swap;
 }
@@ -73,22 +48,22 @@
   --texto-suave: #5B4C42;
 
   /* tipografia */
-  --serif: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
-  --marca: "Italiana", "Bodoni Moda", "Didot", serif;
-  --sans: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --fs-1: clamp(2.3rem, 1.75rem + 2.3vw, 3.4rem);
-  --fs-2: clamp(1.75rem, 1.42rem + 1.35vw, 2.5rem);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --marca: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-1: clamp(2.4rem, 1.8rem + 2.5vw, 3.6rem);
+  --fs-2: clamp(1.85rem, 1.5rem + 1.45vw, 2.65rem);
   --fs-3: clamp(1.4rem, 1.22rem + .7vw, 1.85rem);
   --fs-lead: clamp(1.15rem, 1.06rem + .42vw, 1.4rem);
-  --fs-corpo: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  --fs-corpo: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);  /* 17–18px */
   --fs-pequeno: .875rem;
 
   /* sistema de pesos: apenas 3 valores no site inteiro */
-  --peso-leve: 300;      /* serifa em tamanhos de exibição (≥ 2rem) */
+  --peso-leve: 400;      /* títulos: Newsreader 400 (sem pesos finos, por legibilidade) */
   --peso-regular: 400;   /* itálicos, serifa de leitura, texto corrido */
   --peso-medio: 500;     /* rótulos, botões, links de ação */
-  /* Jost não tem eixo de corte óptico; a Bodoni Moda usa o corte automático
-     (font-optical-sizing). Os tokens ficam neutros para não travar o opsz dos títulos. */
+  /* Source Sans 3 não tem eixo de corte óptico; a Newsreader usa o corte automático
+     (font-optical-sizing: auto). Os tokens ficam neutros para não travar o opsz. */
   --opsz-texto: normal;
   --opsz-miudo: normal;
 
@@ -300,7 +275,7 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   min-height: var(--topo-altura);
   margin-inline: auto;
 }
-/* Assinatura de marca (provisória, tipográfica): nome em Bodoni Moda,
+/* Assinatura de marca (provisória, tipográfica): nome em Newsreader 500,
    área em versal espaçada. Preparada para receber o monograma oficial:
    ver .assinatura--monograma. */
 .assinatura {
@@ -313,17 +288,17 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
 }
 .assinatura__nome {
   font-family: var(--marca);
-  font-weight: var(--peso-regular);
-  font-size: 1.875rem;     /* Italiana: abaixo de ~28px o braço do "F" some em tela 1x */
+  font-weight: 500;
+  font-size: 1.75rem;      /* Newsreader 500: nome com presença e "e"/"c" bem definidos */
   line-height: 1;
-  letter-spacing: .02em;
+  letter-spacing: .004em;
   color: var(--marrom);
 }
 .assinatura__area {
-  font-size: .75rem;
+  font-size: .8125rem;
   font-weight: var(--peso-regular);
   text-transform: uppercase;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
   color: var(--texto-suave);
   line-height: 1;
   white-space: nowrap;
@@ -508,7 +483,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   flex-wrap: wrap;
   gap: .25rem .7rem;
   margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
-  font-size: .75rem;
+  font-size: .8125rem;
   font-weight: var(--peso-medio);
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -521,11 +496,11 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   font-weight: var(--peso-leve);
   font-size: var(--fs-1);
   line-height: 1.1;
-  letter-spacing: -.004em;
+  letter-spacing: 0;
   color: var(--marrom);
 }
 .hero__lead {
-  max-width: 34ch;
+  max-width: 38ch;
   margin-top: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
   line-height: 1.6;
@@ -547,7 +522,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   background: var(--ouro);
 }
 .hero__nome { font-family: var(--serif); font-style: italic; font-weight: var(--peso-regular); letter-spacing: .005em; font-size: 1.15rem; color: var(--marrom); line-height: 1.3; }
-.hero__registro { font-size: .8125rem; letter-spacing: .04em; color: var(--texto-suave); }
+.hero__registro { font-size: .875rem; letter-spacing: .04em; color: var(--texto-suave); }
 .hero__arte { justify-self: end; width: 100%; max-width: 470px; margin-right: clamp(-1rem, -1vw, 0rem); }
 
 /* ---------- 03 · Acolhimento ---------- */
@@ -646,7 +621,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   max-width: 40rem;
 }
 .formacao div { padding-top: .9rem; border-top: 1px solid var(--amendoa); }
-.formacao dt { font-size: .8125rem; letter-spacing: .04em; color: var(--texto-suave); }
+.formacao dt { font-size: .875rem; letter-spacing: .04em; color: var(--texto-suave); }
 .formacao dd { font-family: var(--serif); font-weight: var(--peso-regular); letter-spacing: .005em; font-size: 1.2rem; line-height: 1.3; color: var(--marrom); margin-top: .2rem; }
 .historia__nota {
   margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
@@ -987,11 +962,11 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
 .endereco__local { font-style: italic; color: var(--vinho); }
 .consultorio .acoes { gap: 1rem 1.75rem; }
 .consultorio__arte { max-width: 360px; justify-self: center; }
-.consultorio__arte figcaption { margin-top: .75rem; text-align: center; font-size: .8125rem; letter-spacing: .04em; color: var(--texto-suave); }
+.consultorio__arte figcaption { margin-top: .75rem; text-align: center; font-size: .875rem; letter-spacing: .04em; color: var(--texto-suave); }
 .janelas rect { stroke-width: 1; opacity: .8; }
 .janelas path { opacity: .35; stroke-width: 1; }
 .janela-acesa { fill: var(--rosa); stroke: var(--vinho); stroke-width: 1.2; }
-.rotulo-svg { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--vinho); }
+.rotulo-svg { font-family: var(--serif); font-style: italic; font-size: 14px; fill: var(--vinho); }
 
 /* ---------- 10 · Encerramento ---------- */
 .encerramento {
@@ -1044,7 +1019,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   gap: .5rem 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--linho);
-  font-size: .8125rem;
+  font-size: .875rem;
   color: var(--texto-suave);
 }
 
