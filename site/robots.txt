@@ -1,0 +1,7 @@
+# PRÉVIA COMERCIAL — indexação bloqueada intencionalmente.
+# Na publicação definitiva, substituir por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://DOMINIO-DEFINITIVO/sitemap.xml
+User-agent: *
+Disallow: /
