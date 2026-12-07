@@ -336,7 +336,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
      <span class="assinatura__nome">…</span><span class="assinatura__area">…</span>
    </a> */
 .assinatura--monograma { grid-template-columns: auto auto; column-gap: .9rem; align-items: center; }
-.assinatura--monograma .assinatura__monograma { grid-row: 1 / span 2; width: 3.25rem; height: auto; border-radius: 50%; } /* 52px no desktop */
+.assinatura--monograma .assinatura__monograma { grid-row: 1 / span 2; width: 3.5rem; max-width: none; height: auto; border-radius: 50%; } /* 56px no desktop */
 
 .nav { display: flex; align-items: center; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
 .nav__lista { display: flex; gap: clamp(1rem, 2vw, 1.85rem); }
@@ -1166,6 +1166,18 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   .assinatura__area { letter-spacing: .1em; }
   .assinatura--monograma { column-gap: .65rem; }
   .assinatura--monograma .assinatura__monograma { width: 2.625rem; } /* 42px no celular */
+}
+/* Celulares estreitos: com o monograma, o botão do menu mostra só o ícone
+   (o texto "Menu" continua disponível para leitores de tela) */
+@media (max-width: 420px) {
+  .menu-botao__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .menu-botao { padding-inline: .5rem; }
+}
+@media (max-width: 380px) {
+  .assinatura__nome { font-size: 1.375rem; }
+  .assinatura__area { letter-spacing: .06em; }
+  .assinatura--monograma { column-gap: .55rem; }
+  .assinatura--monograma .assinatura__monograma { width: 2.375rem; } /* 38px */
 }
 
 @media (prefers-reduced-motion: reduce) {
