@@ -3,26 +3,26 @@
    Prévia comercial. Fontes locais (SIL OFL 1.1) — ver assets/fonts/OFL-*.txt
    ========================================================================== */
 
-/* Tipografia: Newsreader (títulos) + Jost (texto e interface).
-   SIL OFL 1.1, arquivos locais, subconjunto latino (acentos do português). */
+/* Tipografia "Essência": Antic Didone (títulos grandes), Gilda Display (subtítulos
+   e destaques) e Jost (texto e interface). SIL OFL 1.1, locais, subconjunto latino. */
 @font-face {
-  font-family: "Newsreader";
-  src: url("../fonts/newsreader-var.woff2") format("woff2");
-  font-weight: 400 500;
+  font-family: "Antic Didone";
+  src: url("../fonts/antic-didone-400.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Newsreader";
-  src: url("../fonts/newsreader-italic-var.woff2") format("woff2");
-  font-weight: 400 500;
-  font-style: italic;
+  font-family: "Gilda Display";
+  src: url("../fonts/gilda-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Jost";
   src: url("../fonts/jost-var.woff2") format("woff2");
-  font-weight: 400 500;
+  font-weight: 300 500;
   font-style: normal;
   font-display: swap;
 }
@@ -32,27 +32,28 @@
   /* paleta */
   --marfim: #F8F5EF;
   --linho: #EDE5D9;
-  --amendoa: #C3AB91;
-  --marrom: #503421;
+  --amendoa: #BDB0A4;
+  --marrom: #665443;
   --vinho: #69343E;
   --vinho-fundo: #5C2B34;
   --rosa: #D2B4B2;
   --rosa-lavado: #EBDCD6;
   --rosa-papel: #F4ECE8;
-  --ouro: #B49A6A;
-  --terra: #9A5E4E;
+  --ouro: #A99C90;
+  --terra: #7A695B;
   --texto: #302923;
   --texto-suave: #5B4C42;
   --texto-claro: #EFE2DF;  /* texto sobre fundos escuros (vinho) */
 
   /* tipografia */
-  --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Antic Didone", "Gilda Display", Didot, "Bodoni 72", Georgia, serif;
+  --font-heading: "Gilda Display", Georgia, "Times New Roman", serif;
   --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* escala */
-  --fs-1: clamp(2.25rem, 4.2vw, 3.75rem);                 /* h1 */
-  --fs-2: clamp(1.75rem, 3vw, 2.75rem);                   /* títulos de seção */
-  --fs-3: clamp(1.25rem, 2vw, 1.5rem);                    /* subtítulos */
+  --fs-1: clamp(2.25rem, 1.2rem + 4.4vw, 4.5rem);          /* h1 */
+  --fs-2: clamp(1.8rem, 1.3rem + 2.2vw, 3.125rem);         /* títulos de seção */
+  --fs-3: clamp(1.375rem, 1.25rem + .5vw, 1.625rem);      /* subtítulos */
   --fs-4: var(--fs-3);                                    /* títulos de cartão */
   --fs-lead: clamp(1.1875rem, 1.12rem + .3vw, 1.375rem);  /* parágrafo de destaque */
   --fs-corpo: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);/* 17–18px */
@@ -65,10 +66,10 @@
   --lh-corpo: 1.7;
   --ls-titulo: 0em;
 
-  /* pesos: apenas 400 e 500 */
+  /* pesos */
   --peso-h1: 400;
   --peso-titulo: 400;
-  --peso-subtitulo: 500;
+  --peso-subtitulo: 400;
   --peso-texto: 400;
   --peso-ui: 500;
   --peso-acao: 500;
@@ -159,15 +160,16 @@ button { font: inherit; color: inherit; }
 
 
 /* ---------- Tipografia compartilhada ---------- */
-/* Base dos títulos: Newsreader, entrelinha 1.18, espaçamento natural */
+/* Títulos grandes: Antic Didone (traço fino, alto contraste) */
 h1, h2, h3, .titulo-secao, .hero__titulo, .encerramento__titulo {
   font-family: var(--font-heading);
  
   line-height: var(--lh-titulo);
   letter-spacing: var(--ls-titulo);
 }
+h1, h2 { font-family: var(--font-display); }
 .titulo-secao {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-weight: var(--peso-titulo);
   font-size: var(--fs-2);
   line-height: var(--lh-titulo);
@@ -177,7 +179,7 @@ h1, h2, h3, .titulo-secao, .hero__titulo, .encerramento__titulo {
   text-wrap: balance;
 }
 .lead-serif {
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-weight: var(--peso-texto);
   font-size: var(--fs-lead);
   line-height: 1.65;
@@ -189,7 +191,8 @@ p { text-wrap: pretty; }
 h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rendering: optimizeLegibility; }
 /* Composição editorial: linha regular + linha em itálico */
 .titulo__linha { display: block; }
-.titulo__linha--italico { font-style: italic; font-weight: inherit; letter-spacing: 0; }
+.titulo__linha--italico { color: var(--vinho); }
+.encerramento__titulo .titulo__linha--italico { color: inherit; }
 
 /* ---------- Botões e links ---------- */
 .acoes {
@@ -285,7 +288,7 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   min-height: var(--topo-altura);
   margin-inline: auto;
 }
-/* Assinatura de marca (provisória, tipográfica): nome em Newsreader 500,
+/* Assinatura de marca (provisória, tipográfica): nome em Antic Didone,
    área em versal espaçada. Preparada para receber o monograma oficial:
    ver .assinatura--monograma. */
 .assinatura {
@@ -297,10 +300,10 @@ h1, h2, h3, .lead-serif, .formacao dd, .endereco, .assinatura__nome { text-rende
   padding-block: .4rem;
 }
 .assinatura__nome {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
  
-  font-weight: 500;
-  font-size: 1.75rem;
+  font-weight: 400;
+  font-size: 1.9rem;
   line-height: 1;
   letter-spacing: var(--ls-titulo);
   color: var(--marrom);
@@ -506,7 +509,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
 .identificador span:not([aria-hidden]) { margin-right: -.14em; }
 .identificador span[aria-hidden] { color: var(--ouro); letter-spacing: 0; }
 .hero__titulo {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-weight: var(--peso-h1);
   font-size: var(--fs-1);
   line-height: 1.15;
@@ -528,14 +531,8 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   padding-top: 1rem;
   position: relative;
 }
-.hero__assinatura::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0;
-  width: 2.75rem; height: 1px;
-  background: var(--ouro);
-}
-.hero__nome { font-family: var(--font-sans); font-weight: var(--peso-ui); letter-spacing: 0; font-size: 1.0625rem; color: var(--marrom); line-height: 1.3; }
+.hero__nome { position: relative; justify-self: start; margin-top: .75rem; font-family: var(--font-display); font-size: 1.875rem; color: var(--marrom); line-height: 1.2; }
+.hero__rosa { position: absolute; left: -.55rem; bottom: calc(100% - .55rem); width: 3.4rem; height: 1.6rem; fill: none; stroke: var(--marrom); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .hero__registro { font-size: .875rem; letter-spacing: .04em; color: var(--texto-suave); }
 .hero__arte { justify-self: end; width: 100%; max-width: 470px; margin-right: clamp(-1rem, -1vw, 0rem); }
 
@@ -646,7 +643,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
   color: var(--vinho);
   max-width: 34ch;
   font-family: var(--font-heading);
-  font-style: italic;
+  font-style: normal;
 }
 
 /* ---------- 06 · Valores ---------- */
@@ -990,7 +987,7 @@ a.assinatura:hover .assinatura__nome { color: var(--vinho); }
 }
 .encerramento__conteudo { position: relative; z-index: 1; }
 .encerramento__titulo {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-weight: var(--peso-titulo);
   font-size: var(--fs-2);
   line-height: var(--lh-titulo);
